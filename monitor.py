@@ -6,7 +6,7 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
-URL = "https://www.hms-networks.com/p/ewon-flexy-205"
+URL = "https://www.hms-networks.com/p/flexy20500-00ma-ewon-flexy-205"
 STATE = Path("version.txt")
 
 
