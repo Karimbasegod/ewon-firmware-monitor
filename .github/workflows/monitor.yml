@@ -28,6 +28,15 @@ jobs:
           pip install -r requirements.txt
           pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Diagnose HMS page
+        run: python diagnose_hms.py
+      - name: Upload HMS diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hms-diagnostic
+          path: hms_diagnostic/
+          retention-days: 1
       - name: Check Ewon firmware
         env:
           GH_TOKEN: ${{ github.token }}
